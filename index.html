@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Niyati Arora — Writer, Reader, Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:     #0D0D0D;
+      --cream:   #FAF7F2;
+      --vivid:   #FF4D6D;
+      --gold:    #FFB700;
+      --teal:    #00B4D8;
+      --lavender:#C77DFF;
+      --muted:   #5C5C5C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(250,247,242,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--ink); text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--vivid); }
+    nav ul { list-style: none; display: flex; gap: 2.2rem; }
+    nav ul a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--vivid); }
+
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 6% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; right: -2%;
+      top: 50%; transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(100px, 20vw, 220px);
+      font-weight: 900; color: transparent;
+      -webkit-text-stroke: 1.5px rgba(0,0,0,0.06);
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--vivid); margin-bottom: 1.4rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900; line-height: 1.0; letter-spacing: -2px;
+    }
+    .hero-name em { font-style: italic; color: var(--vivid); }
+    .hero-tagline {
+      margin-top: 1.6rem;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted); max-width: 520px; line-height: 1.7; font-weight: 300;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2.4rem; }
+    .chip { padding: 0.45rem 1.1rem; border-radius: 100px; font-size: 0.82rem; font-weight: 500; }
+    .chip-vivid   { background: var(--vivid);    color: #fff; }
+    .chip-gold    { background: var(--gold);     color: var(--ink); }
+    .chip-teal    { background: var(--teal);     color: #fff; }
+    .chip-lavender{ background: var(--lavender); color: #fff; }
+    .hero-cta { margin-top: 2.8rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 0.85rem 2rem; border-radius: 100px;
+      background: var(--vivid); color: #fff;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; transition: opacity 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      padding: 0.85rem 2rem; border-radius: 100px;
+      border: 1.5px solid var(--ink); color: var(--ink);
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; transition: background 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--vivid); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 3rem;
+    }
+
+    #about { background: var(--ink); color: var(--cream); }
+    #about .section-label { color: var(--gold); }
+    #about .section-title { color: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { font-size: 1.05rem; line-height: 1.85; color: #ccc; margin-bottom: 1.2rem; font-weight: 300; }
+    .about-text p strong { color: var(--cream); font-weight: 500; }
+    .stat-block {
+      display: flex; flex-direction: column; gap: 2rem;
+      border-left: 2px solid var(--vivid); padding-left: 2rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: #888; margin-top: 0.3rem; letter-spacing: 0.5px; }
+
+    #writing { background: var(--cream); }
+    .writing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+    }
+    .writing-card {
+      background: #fff; border-radius: 16px; padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .writing-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .card-red::before    { background: var(--vivid); }
+    .card-gold::before   { background: var(--gold); }
+    .card-teal::before   { background: var(--teal); }
+    .card-purple::before { background: var(--lavender); }
+    .writing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .card-tag {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.7rem;
+    }
+    .card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    #beyond {
+      background: linear-gradient(135deg, #FF4D6D 0%, #C77DFF 50%, #00B4D8 100%);
+      color: #fff;
+    }
+    #beyond .section-label { color: rgba(255,255,255,0.6); }
+    #beyond .section-title { color: #fff; }
+    .beyond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .beyond-card {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px); border-radius: 16px; padding: 2rem;
+      text-align: center; transition: background 0.2s;
+    }
+    .beyond-card:hover { background: rgba(255,255,255,0.22); }
+    .beyond-icon { font-size: 2.4rem; margin-bottom: 0.8rem; display: block; }
+    .beyond-label { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .beyond-sub { font-size: 0.82rem; opacity: 0.75; line-height: 1.5; }
+
+    #contact { background: var(--cream); text-align: center; }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    .contact-inner .section-title { margin-bottom: 1rem; }
+    .contact-inner p { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.9rem;
+      font-size: 1rem; color: var(--ink); text-decoration: none;
+      padding: 0.9rem 1.8rem; border-radius: 100px;
+      background: #fff; border: 1.5px solid rgba(0,0,0,0.08);
+      transition: border-color 0.2s, color 0.2s; font-weight: 500; width: fit-content;
+    }
+    .contact-item:hover { border-color: var(--vivid); color: var(--vivid); }
+    .contact-item span { font-size: 1.3rem; }
+
+    footer {
+      padding: 2rem 6%; text-align: center;
+      background: var(--ink); color: #555; font-size: 0.82rem;
+    }
+    footer strong { color: var(--vivid); }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stat-block { border-left: none; padding-left: 0; border-top: 2px solid var(--vivid); padding-top: 1.5rem; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .hero-bg-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#hero">Niyati <span>Arora</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#beyond">Beyond</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg-text">WRITE</div>
+    <p class="hero-eyebrow">Delhi-born. Word-driven.</p>
+    <h1 class="hero-name">Niyati<br><em>Arora</em></h1>
+    <p class="hero-tagline">
+      Professional writer with a background in Economics, a love for literary fiction,
+      and a conviction that the best writing makes you feel less alone.
+    </p>
+    <div class="hero-chips">
+      <span class="chip chip-vivid">✍🏼 Writer</span>
+      <span class="chip chip-gold">📚 Reader</span>
+      <span class="chip chip-teal">🎸 Guitarist</span>
+      <span class="chip chip-lavender">🎤 Singer</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#writing">Read my work</a>
+      <a class="btn-outline" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">About me</p>
+        <h2 class="section-title">Commerce kid.<br>Word person.</h2>
+        <p>I grew up in <strong>Delhi</strong> — loud, layered, never dull — and it shows in how I write. I studied Commerce and Economics, which trained me to look for the logic underneath things, but fiction taught me that the most interesting truths resist a formula.</p>
+        <p>I've been writing professionally for years: long-form essays, culture criticism, brand narratives, and the occasional midnight poem that never sees daylight. My work tends to sit at the intersection of <strong>ideas and feeling</strong> — pieces that think hard but don't forget they're being read by a human.</p>
+        <p>When I'm not writing, I'm reading something I'll inevitably try to write about later, or picking up the guitar, or getting competitive about crosswords.</p>
+      </div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years writing professionally</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Articles, essays & pieces published</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Books consumed (reading still in progress)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Things I've written</h2>
+    <div class="writing-grid">
+      <div class="writing-card card-red">
+        <p class="card-tag">Personal Essay</p>
+        <h3 class="card-title">On Photographs and the Lies We Keep</h3>
+        <p class="card-desc">A meditation on memory, photography, and why we sometimes prefer the image to the event. Published on Substack.</p>
+      </div>
+      <div class="writing-card card-gold">
+        <p class="card-tag">Culture Writing</p>
+        <h3 class="card-title">What Amitav Ghosh Knows About Displacement</h3>
+        <p class="card-desc">Reading Sea of Poppies as a story not about opium but about the economics of uprooting — and why it still matters.</p>
+      </div>
+      <div class="writing-card card-teal">
+        <p class="card-tag">Economics Lens</p>
+        <h3 class="card-title">Claudia Goldin and the Wages of Visibility</h3>
+        <p class="card-desc">A co-authored explainer on gender economics, the career vs. family dilemma, and what the Nobel Committee finally got right.</p>
+      </div>
+      <div class="writing-card card-purple">
+        <p class="card-tag">Personal Essay</p>
+        <h3 class="card-title">The Fear That Actually Motivates Me</h3>
+        <p class="card-desc">On using anxiety as fuel — and why that works until it doesn't. A candid look at what really gets things done.</p>
+      </div>
+      <div class="writing-card card-red">
+        <p class="card-tag">Op-Ed</p>
+        <h3 class="card-title">India's Falling Fertility Rate Is Not the Crisis You Think</h3>
+        <p class="card-desc">A letter to the editor exploring the demographic nuance that gets lost every time a headline says "population collapse."</p>
+      </div>
+      <div class="writing-card card-gold">
+        <p class="card-tag">Brand Writing</p>
+        <h3 class="card-title">Tanishq × Spotify: When Gold Meets Groove</h3>
+        <p class="card-desc">A brand collaboration concept brief imagining what happens when heritage jewellery and streaming culture find common ground.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <p class="section-label">Beyond the page</p>
+    <h2 class="section-title">Other things I do</h2>
+    <div class="beyond-grid">
+      <div class="beyond-card">
+        <span class="beyond-icon">🎸</span>
+        <p class="beyond-label">Guitar</p>
+        <p class="beyond-sub">Self-taught, still learning. Mostly strumming things that feel good at 11 pm.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">🎤</span>
+        <p class="beyond-label">Singing</p>
+        <p class="beyond-sub">Deeply sincere. Hindustani-influenced ears with an indie folk heart.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">📚</span>
+        <p class="beyond-label">Reading</p>
+        <p class="beyond-sub">Literary fiction, economics, philosophy. Always three books at once, never apologising for it.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">🎨</span>
+        <p class="beyond-label">Painting</p>
+        <p class="beyond-sub">Landscapes inspired by books. Because some places only exist on the page.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="beyond-icon">🔠</span>
+        <p class="beyond-label">Crosswords</p>
+        <p class="beyond-sub">It is a personality trait and I've made peace with that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Say hello</p>
+      <h2 class="section-title">Let's work together</h2>
+      <p>I'm open to freelance writing, brand collaborations, essay commissions, and interesting conversations. Reach out — I actually reply.</p>
+      <div class="contact-links">
+        <a class="contact-item" href="tel:+919599188250"><span>📞</span> +91 95991 88250</a>
+        <a class="contact-item" href="mailto:aroraniyati1389@gmail.com"><span>✉️</span> aroraniyati1389@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with intention by <strong>Niyati Arora</strong> &nbsp;·&nbsp; Delhi, India &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+</body>
+</html>
